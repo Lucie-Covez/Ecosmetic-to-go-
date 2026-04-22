@@ -1,0 +1,942 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Écosmetique To Go</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,300;0,500;0,700;1,300&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --green-deep: #2d5a27;
+    --green-mid: #4a7c3f;
+    --green-light: #7eb562;
+    --green-pale: #d4ead0;
+    --green-bg: #f0f7ee;
+    --cream: #faf8f3;
+    --text-dark: #1a2e18;
+    --text-mid: #4a5e47;
+    --text-soft: #8a9e87;
+    --orange-accent: #e06b3a;
+    --white: #ffffff;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--text-dark);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* ─── HEADER ─── */
+  header {
+    background: var(--white);
+    border-bottom: 1px solid var(--green-pale);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    padding: 0 1.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 64px;
+  }
+
+  .logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .logo-icon {
+    width: 38px;
+    height: 38px;
+    background: var(--green-pale);
+    border-radius: 50%;
+    border: 2px solid var(--green-mid);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+  }
+
+  .logo-text {
+    font-family: 'Fraunces', serif;
+    font-weight: 700;
+    font-size: 1.1rem;
+    color: var(--green-deep);
+    line-height: 1.1;
+  }
+
+  .logo-text span {
+    display: block;
+    font-size: 0.6rem;
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+    letter-spacing: 0.15em;
+    color: var(--text-soft);
+    text-transform: uppercase;
+  }
+
+  .header-actions {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+  }
+
+  .btn-icon {
+    width: 40px;
+    height: 40px;
+    border: none;
+    background: var(--green-bg);
+    border-radius: 50%;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    transition: background 0.2s;
+  }
+
+  .btn-icon:hover { background: var(--green-pale); }
+
+  /* ─── HERO / SEARCH ─── */
+  .hero {
+    background: linear-gradient(160deg, var(--green-deep) 0%, var(--green-mid) 60%, var(--green-light) 100%);
+    padding: 2.5rem 1.5rem 3.5rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -60px;
+    right: -60px;
+    width: 220px;
+    height: 220px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.06);
+  }
+
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: -40px;
+    left: -30px;
+    width: 160px;
+    height: 160px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.04);
+  }
+
+  .hero-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(255,255,255,0.15);
+    border: 1px solid rgba(255,255,255,0.25);
+    border-radius: 20px;
+    padding: 4px 12px;
+    font-size: 0.7rem;
+    color: rgba(255,255,255,0.9);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 1rem;
+  }
+
+  .hero h1 {
+    font-family: 'Fraunces', serif;
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--white);
+    line-height: 1.2;
+    margin-bottom: 0.5rem;
+  }
+
+  .hero h1 em {
+    font-style: italic;
+    font-weight: 300;
+    color: var(--green-pale);
+  }
+
+  .hero p {
+    color: rgba(255,255,255,0.75);
+    font-size: 0.9rem;
+    margin-bottom: 1.8rem;
+    max-width: 340px;
+  }
+
+  .search-bar {
+    background: var(--white);
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    padding: 4px 4px 4px 16px;
+    gap: 8px;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.15);
+  }
+
+  .search-bar input {
+    flex: 1;
+    border: none;
+    outline: none;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.9rem;
+    color: var(--text-dark);
+    background: transparent;
+  }
+
+  .search-bar input::placeholder { color: var(--text-soft); }
+
+  .search-btn {
+    background: var(--green-deep);
+    color: white;
+    border: none;
+    border-radius: 12px;
+    padding: 10px 18px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 500;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    transition: background 0.2s;
+  }
+
+  .search-btn:hover { background: var(--green-mid); }
+
+  /* ─── FILTER CHIPS ─── */
+  .filter-row {
+    padding: 1rem 1.5rem;
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    background: var(--white);
+    border-bottom: 1px solid var(--green-pale);
+  }
+
+  .filter-row::-webkit-scrollbar { display: none; }
+
+  .chip {
+    flex-shrink: 0;
+    padding: 6px 14px;
+    border-radius: 20px;
+    border: 1.5px solid var(--green-pale);
+    background: var(--white);
+    font-size: 0.8rem;
+    color: var(--text-mid);
+    cursor: pointer;
+    transition: all 0.2s;
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 400;
+    white-space: nowrap;
+  }
+
+  .chip.active {
+    background: var(--green-deep);
+    border-color: var(--green-deep);
+    color: white;
+  }
+
+  .chip:hover:not(.active) {
+    border-color: var(--green-mid);
+    color: var(--green-deep);
+  }
+
+  /* ─── SECTION ─── */
+  .section {
+    padding: 1.5rem 1.5rem 0.5rem;
+  }
+
+  .section-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 1rem;
+  }
+
+  .section-title {
+    font-family: 'Fraunces', serif;
+    font-size: 1.2rem;
+    font-weight: 500;
+    color: var(--text-dark);
+  }
+
+  .see-all {
+    font-size: 0.8rem;
+    color: var(--green-mid);
+    cursor: pointer;
+    font-weight: 500;
+    text-decoration: none;
+  }
+
+  /* ─── NEARBY STORES SCROLL ─── */
+  .stores-scroll {
+    display: flex;
+    gap: 12px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    padding-bottom: 4px;
+  }
+
+  .stores-scroll::-webkit-scrollbar { display: none; }
+
+  .store-card {
+    flex-shrink: 0;
+    width: 200px;
+    background: var(--white);
+    border-radius: 18px;
+    overflow: hidden;
+    border: 1px solid var(--green-pale);
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+    position: relative;
+  }
+
+  .store-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 30px rgba(45,90,39,0.12);
+  }
+
+  .store-img {
+    height: 110px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 3rem;
+    position: relative;
+  }
+
+  .store-img.green-bg  { background: var(--green-bg); }
+  .store-img.pale-bg   { background: #f0ece6; }
+  .store-img.blue-bg   { background: #e8f0fe; }
+  .store-img.yellow-bg { background: #fef9e7; }
+
+  .badge-discount {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background: var(--orange-accent);
+    color: white;
+    border-radius: 8px;
+    font-size: 0.7rem;
+    font-weight: 600;
+    padding: 3px 8px;
+  }
+
+  .badge-eco {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    background: var(--green-deep);
+    color: white;
+    border-radius: 8px;
+    font-size: 0.65rem;
+    font-weight: 500;
+    padding: 3px 8px;
+    display: flex;
+    align-items: center;
+    gap: 3px;
+  }
+
+  .store-info {
+    padding: 12px;
+  }
+
+  .store-name {
+    font-weight: 600;
+    font-size: 0.88rem;
+    color: var(--text-dark);
+    margin-bottom: 3px;
+  }
+
+  .store-type {
+    font-size: 0.75rem;
+    color: var(--text-soft);
+    margin-bottom: 8px;
+  }
+
+  .store-meta {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+  }
+
+  .store-meta span {
+    font-size: 0.72rem;
+    color: var(--text-mid);
+    display: flex;
+    align-items: center;
+    gap: 3px;
+  }
+
+  .store-meta .dist {
+    background: var(--green-bg);
+    padding: 2px 7px;
+    border-radius: 6px;
+    color: var(--green-deep);
+    font-weight: 500;
+  }
+
+  /* ─── FEATURED BASKET ─── */
+  .basket-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .basket-card {
+    background: var(--white);
+    border-radius: 18px;
+    border: 1px solid var(--green-pale);
+    padding: 14px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+
+  .basket-card:hover {
+    transform: translateX(4px);
+    box-shadow: 0 6px 20px rgba(45,90,39,0.08);
+  }
+
+  .basket-icon {
+    width: 64px;
+    height: 64px;
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2rem;
+    flex-shrink: 0;
+  }
+
+  .basket-icon.g { background: var(--green-bg); }
+  .basket-icon.o { background: #fff3ee; }
+  .basket-icon.b { background: #e8f4fd; }
+
+  .basket-content { flex: 1; }
+
+  .basket-store {
+    font-size: 0.72rem;
+    color: var(--text-soft);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-bottom: 2px;
+  }
+
+  .basket-name {
+    font-weight: 600;
+    font-size: 0.9rem;
+    color: var(--text-dark);
+    margin-bottom: 4px;
+  }
+
+  .basket-tags {
+    display: flex;
+    gap: 5px;
+    flex-wrap: wrap;
+  }
+
+  .tag {
+    font-size: 0.65rem;
+    padding: 2px 8px;
+    border-radius: 6px;
+    font-weight: 500;
+  }
+
+  .tag.vegan    { background: #e8f5e9; color: #2e7d32; }
+  .tag.organic  { background: #f3e5f5; color: #7b1fa2; }
+  .tag.sulfate  { background: #e3f2fd; color: #1565c0; }
+  .tag.natural  { background: #fff8e1; color: #f57f17; }
+
+  .basket-price {
+    text-align: right;
+    flex-shrink: 0;
+  }
+
+  .price-new {
+    font-family: 'Fraunces', serif;
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--green-deep);
+  }
+
+  .price-old {
+    font-size: 0.75rem;
+    color: var(--text-soft);
+    text-decoration: line-through;
+  }
+
+  .price-save {
+    font-size: 0.68rem;
+    color: var(--orange-accent);
+    font-weight: 600;
+  }
+
+  /* ─── MAP BANNER ─── */
+  .map-banner {
+    margin: 1.5rem;
+    background: linear-gradient(135deg, var(--green-deep) 0%, var(--green-mid) 100%);
+    border-radius: 20px;
+    padding: 1.4rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    cursor: pointer;
+    transition: transform 0.2s;
+  }
+
+  .map-banner:hover { transform: scale(1.01); }
+
+  .map-banner-text h3 {
+    font-family: 'Fraunces', serif;
+    color: white;
+    font-size: 1rem;
+    margin-bottom: 4px;
+  }
+
+  .map-banner-text p {
+    color: rgba(255,255,255,0.7);
+    font-size: 0.78rem;
+  }
+
+  .map-btn {
+    background: white;
+    color: var(--green-deep);
+    border: none;
+    border-radius: 12px;
+    padding: 10px 16px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    white-space: nowrap;
+  }
+
+  /* ─── IMPACT STRIP ─── */
+  .impact-strip {
+    margin: 0 1.5rem 1.5rem;
+    background: var(--green-bg);
+    border-radius: 16px;
+    padding: 1rem 1.2rem;
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    border: 1px solid var(--green-pale);
+  }
+
+  .impact-item {
+    text-align: center;
+  }
+
+  .impact-num {
+    font-family: 'Fraunces', serif;
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: var(--green-deep);
+  }
+
+  .impact-label {
+    font-size: 0.65rem;
+    color: var(--text-soft);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-top: 2px;
+  }
+
+  .impact-div {
+    width: 1px;
+    height: 36px;
+    background: var(--green-pale);
+  }
+
+  /* ─── BOTTOM NAV ─── */
+  .bottom-nav {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: var(--white);
+    border-top: 1px solid var(--green-pale);
+    display: flex;
+    justify-content: space-around;
+    padding: 10px 0 20px;
+    z-index: 100;
+  }
+
+  .nav-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 3px;
+    cursor: pointer;
+    padding: 6px 16px;
+    border-radius: 12px;
+    transition: background 0.2s;
+  }
+
+  .nav-item.active .nav-icon { color: var(--green-deep); }
+  .nav-item.active .nav-label { color: var(--green-deep); font-weight: 600; }
+
+  .nav-icon {
+    font-size: 22px;
+    color: var(--text-soft);
+  }
+
+  .nav-label {
+    font-size: 0.65rem;
+    color: var(--text-soft);
+    font-family: 'DM Sans', sans-serif;
+  }
+
+  .nav-item.active .nav-dot {
+    width: 4px;
+    height: 4px;
+    background: var(--green-deep);
+    border-radius: 50%;
+    margin-top: 2px;
+  }
+
+  /* ─── SCROLLABLE CONTENT ─── */
+  .scroll-content {
+    padding-bottom: 100px;
+  }
+
+  /* ─── LOCATION BAR ─── */
+  .location-bar {
+    background: var(--white);
+    padding: 10px 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    border-bottom: 1px solid var(--green-pale);
+  }
+
+  .location-pin { font-size: 16px; }
+
+  .location-text {
+    font-size: 0.82rem;
+    color: var(--text-mid);
+    flex: 1;
+  }
+
+  .location-text strong { color: var(--text-dark); }
+
+  .location-change {
+    font-size: 0.75rem;
+    color: var(--green-mid);
+    cursor: pointer;
+    font-weight: 500;
+  }
+
+  /* Animate in */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(16px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .hero      { animation: fadeUp 0.5s ease both; }
+  .section   { animation: fadeUp 0.5s ease 0.1s both; }
+  .map-banner { animation: fadeUp 0.5s ease 0.2s both; }
+  .impact-strip { animation: fadeUp 0.5s ease 0.3s both; }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <div class="logo">
+    <div class="logo-icon">🌿</div>
+    <div class="logo-text">
+      Écosmetique To Go
+      <span>adapted for everyone</span>
+    </div>
+  </div>
+  <div class="header-actions">
+    <button class="btn-icon" title="Notifications">🔔</button>
+    <button class="btn-icon" title="Profile">👤</button>
+  </div>
+</header>
+
+<!-- LOCATION BAR -->
+<div class="location-bar">
+  <span class="location-pin">📍</span>
+  <span class="location-text">Near <strong>Paris, 75001</strong></span>
+  <span class="location-change">Change →</span>
+</div>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-tag">🌱 Zero waste beauty</div>
+  <h1>Eco beauty,<br><em>near you</em></h1>
+  <p>Collect eco-friendly cosmetics from local stores before they expire — save money, save the planet.</p>
+  <div class="search-bar">
+    <span>🔍</span>
+    <input type="text" placeholder="Search product, brand, store…" />
+    <button class="search-btn">Search</button>
+  </div>
+</div>
+
+<!-- FILTER CHIPS -->
+<div class="filter-row">
+  <div class="chip active">All</div>
+  <div class="chip">🌿 Organic</div>
+  <div class="chip">🐰 Vegan</div>
+  <div class="chip">💧 Sulfate-free</div>
+  <div class="chip">✨ Skincare</div>
+  <div class="chip">💄 Makeup</div>
+  <div class="chip">🧴 Hair care</div>
+</div>
+
+<div class="scroll-content">
+
+  <!-- NEARBY STORES -->
+  <div class="section">
+    <div class="section-header">
+      <span class="section-title">Stores nearby</span>
+      <a class="see-all" href="#">See all</a>
+    </div>
+    <div class="stores-scroll">
+
+      <div class="store-card">
+        <div class="store-img green-bg">
+          🌿
+          <span class="badge-eco">♻️ Eco</span>
+          <span class="badge-discount">−40%</span>
+        </div>
+        <div class="store-info">
+          <div class="store-name">Melvita Boutique</div>
+          <div class="store-type">Organic cosmetics</div>
+          <div class="store-meta">
+            <span class="dist">0.3 km</span>
+            <span>⏱ 2h left</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="store-card">
+        <div class="store-img pale-bg">
+          🧴
+          <span class="badge-eco">🌱 Vegan</span>
+          <span class="badge-discount">−30%</span>
+        </div>
+        <div class="store-info">
+          <div class="store-name">Lamazuna</div>
+          <div class="store-type">Zero-waste beauty</div>
+          <div class="store-meta">
+            <span class="dist">0.7 km</span>
+            <span>⏱ 5h left</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="store-card">
+        <div class="store-img blue-bg">
+          💄
+          <span class="badge-eco">♻️ Eco</span>
+          <span class="badge-discount">−50%</span>
+        </div>
+        <div class="store-info">
+          <div class="store-name">Aroma-Zone</div>
+          <div class="store-type">DIY cosmetics</div>
+          <div class="store-meta">
+            <span class="dist">1.2 km</span>
+            <span>⏱ 1h left</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="store-card">
+        <div class="store-img yellow-bg">
+          🌸
+          <span class="badge-eco">🌿 Natural</span>
+          <span class="badge-discount">−35%</span>
+        </div>
+        <div class="store-info">
+          <div class="store-name">Yves Rocher</div>
+          <div class="store-type">Plant-based beauty</div>
+          <div class="store-meta">
+            <span class="dist">1.5 km</span>
+            <span>⏱ 6h left</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- MAP BANNER -->
+  <div class="map-banner" onclick="alert('Opening map…')">
+    <div class="map-banner-text">
+      <h3>🗺 View on map</h3>
+      <p>12 stores with baskets near you</p>
+    </div>
+    <button class="map-btn">Open map</button>
+  </div>
+
+  <!-- AVAILABLE BASKETS -->
+  <div class="section">
+    <div class="section-header">
+      <span class="section-title">Available baskets</span>
+      <a class="see-all" href="#">See all</a>
+    </div>
+    <div class="basket-list">
+
+      <div class="basket-card">
+        <div class="basket-icon g">🌿</div>
+        <div class="basket-content">
+          <div class="basket-store">Melvita Boutique · 0.3 km</div>
+          <div class="basket-name">Organic Skincare Surprise</div>
+          <div class="basket-tags">
+            <span class="tag organic">Organic</span>
+            <span class="tag vegan">Vegan</span>
+          </div>
+        </div>
+        <div class="basket-price">
+          <div class="price-new">€4.99</div>
+          <div class="price-old">€12.00</div>
+          <div class="price-save">−58%</div>
+        </div>
+      </div>
+
+      <div class="basket-card">
+        <div class="basket-icon o">🧴</div>
+        <div class="basket-content">
+          <div class="basket-store">Lamazuna · 0.7 km</div>
+          <div class="basket-name">Zero-Waste Hair Kit</div>
+          <div class="basket-tags">
+            <span class="tag sulfate">Sulfate-free</span>
+            <span class="tag natural">Natural</span>
+          </div>
+        </div>
+        <div class="basket-price">
+          <div class="price-new">€3.50</div>
+          <div class="price-old">€9.90</div>
+          <div class="price-save">−65%</div>
+        </div>
+      </div>
+
+      <div class="basket-card">
+        <div class="basket-icon b">💄</div>
+        <div class="basket-content">
+          <div class="basket-store">Aroma-Zone · 1.2 km</div>
+          <div class="basket-name">DIY Cosmetics Bundle</div>
+          <div class="basket-tags">
+            <span class="tag vegan">Vegan</span>
+            <span class="tag organic">Organic</span>
+          </div>
+        </div>
+        <div class="basket-price">
+          <div class="price-new">€6.99</div>
+          <div class="price-old">€18.50</div>
+          <div class="price-save">−62%</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- IMPACT -->
+  <div class="section">
+    <div class="section-header">
+      <span class="section-title">Your eco impact 🌍</span>
+    </div>
+  </div>
+  <div class="impact-strip">
+    <div class="impact-item">
+      <div class="impact-num">24</div>
+      <div class="impact-label">Baskets saved</div>
+    </div>
+    <div class="impact-div"></div>
+    <div class="impact-item">
+      <div class="impact-num">8.4 kg</div>
+      <div class="impact-label">Waste avoided</div>
+    </div>
+    <div class="impact-div"></div>
+    <div class="impact-item">
+      <div class="impact-num">€73</div>
+      <div class="impact-label">Money saved</div>
+    </div>
+  </div>
+
+</div>
+
+<!-- BOTTOM NAV -->
+<nav class="bottom-nav">
+  <div class="nav-item active">
+    <div class="nav-icon">🏠</div>
+    <div class="nav-label">Home</div>
+    <div class="nav-dot"></div>
+  </div>
+  <div class="nav-item">
+    <div class="nav-icon">🔍</div>
+    <div class="nav-label">Explore</div>
+  </div>
+  <div class="nav-item">
+    <div class="nav-icon">🗺️</div>
+    <div class="nav-label">Map</div>
+  </div>
+  <div class="nav-item">
+    <div class="nav-icon">🛍️</div>
+    <div class="nav-label">My orders</div>
+  </div>
+  <div class="nav-item">
+    <div class="nav-icon">👤</div>
+    <div class="nav-label">Profile</div>
+  </div>
+</nav>
+
+<script>
+  // Filter chip toggle
+  document.querySelectorAll('.chip').forEach(chip => {
+    chip.addEventListener('click', () => {
+      document.querySelectorAll('.chip').forEach(c => c.classList.remove('active'));
+      chip.classList.add('active');
+    });
+  });
+
+  // Bottom nav toggle
+  document.querySelectorAll('.nav-item').forEach(item => {
+    item.addEventListener('click', () => {
+      document.querySelectorAll('.nav-item').forEach(n => {
+        n.classList.remove('active');
+        const dot = n.querySelector('.nav-dot');
+        if (dot) dot.remove();
+      });
+      item.classList.add('active');
+      if (!item.querySelector('.nav-dot')) {
+        const dot = document.createElement('div');
+        dot.className = 'nav-dot';
+        item.appendChild(dot);
+      }
+    });
+  });
+
+  // Basket card click
+  document.querySelectorAll('.basket-card').forEach(card => {
+    card.addEventListener('click', () => {
+      const name = card.querySelector('.basket-name').textContent;
+      const store = card.querySelector('.basket-store').textContent;
+      alert(`📦 Reserve: ${name}\n📍 ${store}\n\nClick & Collect — pick up in store!`);
+    });
+  });
+
+  // Store card click
+  document.querySelectorAll('.store-card').forEach(card => {
+    card.addEventListener('click', () => {
+      const name = card.querySelector('.store-name').textContent;
+      const dist = card.querySelector('.dist').textContent;
+      alert(`🏪 ${name}\n📍 ${dist} from you\n\nSee available baskets →`);
+    });
+  });
+</script>
+</body>
+</html>
